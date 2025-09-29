@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Generador de Excusas 😂</title>
+    <meta
+      name="description"
+      content="Un generador de excusas divertido con botón random, y carga de JSON."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero" aria-live="polite">
+        <h1 class="title">Generador de Excusas</h1>
+        <p class="subtitle">
+          Haz clic en <strong>Random</strong> para una excusa nueva.
+        </p>
+        <!-- Botón de tema -->
+        <button
+          id="btnTheme"
+          class="btn btn-theme"
+          title="Alternar modo oscuro/claro"
+        >
+          <ion-icon id="themeIcon" name="moon-outline"></ion-icon>
+          <span id="themeLabel">Oscuro</span>
+        </button>
+      </header>
+
+      <section class="card" id="card">
+        <div class="card-content">
+          <!-- Columna izquierda: texto -->
+          <div class="card-text">
+            <div class="quote" id="quote" role="status">
+              “Cuando el deploy falla, claramente es
+              <em>mercurio retrógrado</em>.”
+            </div>
+            <div class="author" id="author"></div>
+          </div>
+
+          <!-- Columna derecha: imagen -->
+          <div class="card-image">
+            <img id="quoteImage" src="" alt="Imagen excusa" />
+          </div>
+        </div>
+
+        <div class="meta">
+          <span class="pill" id="countPill">0 excusas cargadas</span>
+          <span class="pill" id="tagPill" style="display: none"></span>
+        </div>
+
+        <div class="controls">
+          <!-- Grupo izquierda -->
+          <div class="controls-left">
+            <!-- Botón random -->
+            <button class="btn-circle" id="btnRandom" title="Random">
+              <ion-icon name="shuffle-outline"></ion-icon>
+            </button>
+
+            <!-- Copiar -->
+            <button class="btn" id="btnCopy" title="Copiar">
+              <ion-icon name="copy-outline"></ion-icon>
+              Copiar
+            </button>
+
+            <!-- Compartir Twitter -->
+            <button class="btn" id="btnShare" title="Compartir en Twitter/X">
+              <ion-icon name="logo-twitter"></ion-icon>
+              Twittear
+            </button>
+
+            <!-- Modo automático -->
+            <button class="btn" id="btnAuto" title="Modo automático">
+              <ion-icon name="desktop-outline"></ion-icon>
+              Modo automático
+            </button>
+          </div>
+
+          <!-- Grupo derecha -->
+          <div class="controls-right feedback">
+            <!-- Likes -->
+            <button class="btn" id="btnLike" title="Me gusta">
+              <ion-icon id="likeIcon" name="thumbs-up-outline"></ion-icon>
+            </button>
+
+            <!-- Estrellas -->
+            <div class="stars" id="stars">
+              <span data-star="1"
+                ><ion-icon name="star-outline"></ion-icon
+              ></span>
+              <span data-star="2"
+                ><ion-icon name="star-outline"></ion-icon
+              ></span>
+              <span data-star="3"
+                ><ion-icon name="star-outline"></ion-icon
+              ></span>
+              <span data-star="4"
+                ><ion-icon name="star-outline"></ion-icon
+              ></span>
+              <span data-star="5"
+                ><ion-icon name="star-outline"></ion-icon
+              ></span>
+            </div>
+            <span id="ratingAverage">(0)</span>
+          </div>
+        </div>
+
+        <div class="footer">
+          <span id="status">Listo</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ionicons -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- App -->
+    <script src="quotes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
