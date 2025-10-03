@@ -1,4 +1,6 @@
-// ------------------ Elementos ------------------
+/* ============================= */
+/* 🎯 Elementos del DOM */
+/* ============================= */
 const els = {
   quote: document.getElementById("quote"),
   author: document.getElementById("author"),
@@ -15,13 +17,17 @@ const els = {
   ratingAverage: document.getElementById("ratingAverage"),
 };
 
-// ------------------ Estado ------------------
+/* ============================= */
+/* 📦 Estado de la App */
+/* ============================= */
 let EXCUSES = [];
 let deck = [];
 let current = -1;
 let autoInterval = null;
 
-// ------------------ Tema ------------------
+/* ============================= */
+/* 🎨 Tema (claro/oscuro) */
+/* ============================= */
 function applyTheme(theme) {
   document.body.setAttribute("data-theme", theme);
   localStorage.setItem("theme", theme);
@@ -30,10 +36,10 @@ function applyTheme(theme) {
   const label = document.getElementById("themeLabel");
 
   if (theme === "dark") {
-    icon.setAttribute("name", "sunny-outline"); // ☀️ Ionicon
+    icon.setAttribute("name", "sunny-outline");
     label.textContent = "Claro";
   } else {
-    icon.setAttribute("name", "moon-outline"); // 🌙 Ionicon
+    icon.setAttribute("name", "moon-outline");
     label.textContent = "Oscuro";
   }
 }
@@ -55,7 +61,9 @@ els.btnTheme.addEventListener("click", () => {
   applyTheme(currentTheme === "dark" ? "light" : "dark");
 });
 
-// ------------------ Utilidades ------------------
+/* ============================= */
+/* 🛠️ Utilidades */
+/* ============================= */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
@@ -67,7 +75,7 @@ function normalize(raw) {
     tag: item.tag?.toString().trim() || "",
     likes: item.likes ?? 0,
     rating: typeof item.rating === "number" ? item.rating : 0,
-    image: item.image ? String(item.image).trim() : "", // 👈 ahora sí conserva la imagen
+    image: item.image ? String(item.image).trim() : "",
   }));
 }
 
@@ -89,7 +97,9 @@ function setStatus(msg, ok = true) {
   els.status.style.color = ok ? "var(--text-success)" : "var(--text-error)";
 }
 
-// ------------------ Render ------------------
+/* ============================= */
+/* 🖋️ Renderizado */
+/* ============================= */
 async function typeText(el, text) {
   el.textContent = "";
   const steps = clamp(Math.ceil(text.length / 2), 12, 60);
@@ -103,7 +113,7 @@ async function typeText(el, text) {
 function updateStars(item) {
   els.stars.forEach((s) => {
     const icon = s.querySelector("ion-icon");
-    icon.setAttribute("name", "star-outline"); // reset
+    icon.setAttribute("name", "star-outline");
     s.classList.remove("active");
   });
 
@@ -112,7 +122,7 @@ function updateStars(item) {
       const value = parseInt(s.dataset.star);
       const icon = s.querySelector("ion-icon");
       if (value <= item.rating) {
-        icon.setAttribute("name", "star"); // relleno
+        icon.setAttribute("name", "star");
         s.classList.add("active");
       }
     });
@@ -134,7 +144,7 @@ async function show(idx) {
 
   els.author.textContent = item.author ? `— ${item.author}` : "";
 
-  // Imagen asociada
+  // Imagen
   const imgEl = document.getElementById("quoteImage");
   if (item.image) {
     imgEl.src = item.image;
@@ -143,10 +153,9 @@ async function show(idx) {
     imgEl.style.display = "none";
   }
 
-  // ⭐ Reiniciar estrellas
   updateStars(item);
 
-  // 👍 Reiniciar estado de like
+  // Like
   const icon = document.getElementById("likeIcon");
   if (item.liked) {
     els.btnLike.classList.add("liked");
@@ -159,7 +168,9 @@ async function show(idx) {
   current = idx;
 }
 
-// ------------------ Acciones ------------------
+/* ============================= */
+/* 🎮 Acciones */
+/* ============================= */
 function next() {
   if (EXCUSES.length === 0) return;
   if (deck.length === 0) deck = shuffle(EXCUSES.length);
@@ -170,9 +181,20 @@ function next() {
 els.btnRandom.addEventListener("click", next);
 
 document.addEventListener("keydown", (e) => {
+  // Ignorar si estamos escribiendo en un input, textarea o select
+  const tag = e.target.tagName.toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select") {
+    return; // no interceptar la tecla
+  }
+
   if (e.code === "Space") {
     e.preventDefault();
     next();
+
+    if (document.body.classList.contains("auto-mode")) {
+      if (autoInterval) clearInterval(autoInterval);
+      autoInterval = setInterval(next, 8000);
+    }
   }
 });
 
@@ -184,7 +206,6 @@ els.btnCopy.addEventListener("click", async () => {
   } catch {
     setStatus("No se pudo copiar 😢", false);
   }
-
   setTimeout(() => setStatus("Cargado: quotes.js ✅"), 2500);
 });
 
@@ -197,24 +218,19 @@ els.btnShare.addEventListener("click", () => {
   window.open(twitterUrl, "_blank");
 });
 
-els.btnLike.addEventListener("click", () => {
-  if (current >= 0) {
-    EXCUSES[current].likes++;
-    els.likeCount.textContent = EXCUSES[current].likes;
-  }
-});
-
 els.stars.forEach((star) => {
   star.addEventListener("click", () => {
     if (current >= 0) {
       const value = parseInt(star.dataset.star);
-      EXCUSES[current].rating = value; // reemplaza voto anterior
+      EXCUSES[current].rating = value;
       updateStars(EXCUSES[current]);
     }
   });
 });
 
-// ------------------ Auto Modo ------------------
+/* ============================= */
+/* 🖥️ Modo Automático */
+/* ============================= */
 els.btnAuto.addEventListener("click", () => {
   document.body.classList.toggle("auto-mode");
 
@@ -248,10 +264,13 @@ document.addEventListener("fullscreenchange", () => {
   }
 });
 
-// ------------------ Confetti ------------------
+/* ============================= */
+/* 🎉 Confetti */
+/* ============================= */
 function launchConfetti() {
   const count = 200;
   const defaults = { origin: { y: 0.7 } };
+
   function fire(particleRatio, opts) {
     confetti({
       ...defaults,
@@ -259,6 +278,7 @@ function launchConfetti() {
       particleCount: Math.floor(count * particleRatio),
     });
   }
+
   fire(0.25, { spread: 26, startVelocity: 55 });
   fire(0.2, { spread: 60 });
   fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
@@ -266,7 +286,9 @@ function launchConfetti() {
   fire(0.1, { spread: 120, startVelocity: 45 });
 }
 
-// ------------------ Like Toggle ------------------
+/* ============================= */
+/* 👍 Like (toggle) */
+/* ============================= */
 els.btnLike.addEventListener("click", () => {
   if (current >= 0) {
     const item = EXCUSES[current];
@@ -284,7 +306,101 @@ els.btnLike.addEventListener("click", () => {
   }
 });
 
-// ------------------ Boot ------------------
+/* ============================= */
+/* 📩 Modal de Sugerencias */
+/* ============================= */
+const modal = document.getElementById("suggestionModal");
+const btnSuggest = document.getElementById("btnSuggest");
+const closeModal = document.getElementById("closeModal");
+const suggestionForm = document.getElementById("suggestionForm");
+
+// abrir modal
+btnSuggest.addEventListener("click", () => {
+  modal.style.display = "block";
+});
+
+// cerrar modal
+closeModal.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+// cerrar si clic fuera del modal
+window.addEventListener("click", (e) => {
+  if (e.target === modal) modal.style.display = "none";
+});
+
+// enviar sugerencia
+suggestionForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const newExcuse = {
+    text: document.getElementById("excuseText").value.trim(),
+    author: document.getElementById("excuseAuthor").value.trim(),
+    likes: 0,
+    rating: 0,
+    image: document.getElementById("excuseImage").value.trim(),
+  };
+
+  EXCUSES.push(newExcuse);
+  updateCount();
+  setStatus("✅ Excusa agregada con éxito");
+
+  suggestionForm.reset();
+  modal.style.display = "none";
+
+  show(EXCUSES.length - 1);
+});
+
+// ------------------ Descargar Excusa ------------------
+els.btnDownload = document.getElementById("btnDownload");
+
+els.btnDownload.addEventListener("click", async () => {
+  try {
+    // Detectar el tema actual
+    const theme = document.body.getAttribute("data-theme") || "light";
+
+    // 👉 Clonar la card visible
+    const cardOriginal = document.getElementById("cardDownload");
+    const cardClone = cardOriginal.cloneNode(true);
+
+    // Ocultar el clon y darle las clases de exportación
+    cardClone.style.position = "absolute";
+    cardClone.style.left = "-9999px"; // fuera de la pantalla
+    cardClone.classList.add("export-mode", theme);
+
+    // Agregar el clon al body temporalmente
+    document.body.appendChild(cardClone);
+
+    // Generar el canvas desde el clon
+    const canvas = await html2canvas(cardClone, {
+      backgroundColor: null,
+      scale: 2,
+      useCORS: true,
+    });
+
+    // Eliminar el clon después
+    document.body.removeChild(cardClone);
+
+    // Descargar
+    const dataURL = canvas.toDataURL("image/png");
+    const link = document.createElement("a");
+
+    const item = EXCUSES[current];
+    const safeText = item?.text?.slice(0, 20).replace(/\s+/g, "_") || "excusa";
+    link.download = `excusa-${safeText}.png`;
+    link.href = dataURL;
+    link.click();
+
+    setStatus("📥 Excusa descargada como imagen ✅");
+  } catch (err) {
+    console.error("Error al generar la imagen:", err);
+    setStatus("❌ Error al descargar la excusa", false);
+  }
+});
+
+/* ============================= */
+/* 🚀 Inicialización */
+/* ============================= */
 function init() {
   EXCUSES = normalize(QUOTES);
   deck = shuffle(EXCUSES.length);

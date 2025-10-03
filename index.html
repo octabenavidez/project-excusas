@@ -17,31 +17,44 @@
         <p class="subtitle">
           Haz clic en <strong>Random</strong> para una excusa nueva.
         </p>
-        <!-- Botón de tema -->
-        <button
-          id="btnTheme"
-          class="btn btn-theme"
-          title="Alternar modo oscuro/claro"
-        >
-          <ion-icon id="themeIcon" name="moon-outline"></ion-icon>
-          <span id="themeLabel">Oscuro</span>
-        </button>
+        <!-- Botones header -->
+        <div class="hero-buttons">
+          <!-- Botón de tema -->
+          <button
+            id="btnTheme"
+            class="btn btn-theme"
+            title="Alternar modo oscuro/claro"
+          >
+            <ion-icon id="themeIcon" name="moon-outline"></ion-icon>
+            <span id="themeLabel">Oscuro</span>
+          </button>
+
+          <!-- Botón sugerir -->
+          <button class="btn" id="btnSuggest" title="Sugerir nueva excusa">
+            <ion-icon name="add-circle-outline"></ion-icon>
+            Sugerir Excusa
+          </button>
+        </div>
       </header>
 
       <section class="card" id="card">
-        <div class="card-content">
-          <!-- Columna izquierda: texto -->
-          <div class="card-text">
-            <div class="quote" id="quote" role="status">
-              “Cuando el deploy falla, claramente es
-              <em>mercurio retrógrado</em>.”
+        <div class="card-download" id="cardDownload">
+          <div class="card-content">
+            <!-- Columna izquierda: texto -->
+            <div class="card-text">
+              <div class="quote" id="quote" role="status"></div>
+              <div class="author" id="author"></div>
             </div>
-            <div class="author" id="author"></div>
-          </div>
 
-          <!-- Columna derecha: imagen -->
-          <div class="card-image">
-            <img id="quoteImage" src="" alt="Imagen excusa" />
+            <!-- Columna derecha: imagen -->
+            <div class="card-image">
+              <img
+                id="quoteImage"
+                src=""
+                alt="Imagen excusa"
+                crossorigin="anonymous"
+              />
+            </div>
           </div>
         </div>
 
@@ -53,38 +66,32 @@
         <div class="controls">
           <!-- Grupo izquierda -->
           <div class="controls-left">
-            <!-- Botón random -->
             <button class="btn-circle" id="btnRandom" title="Random">
               <ion-icon name="shuffle-outline"></ion-icon>
             </button>
-
-            <!-- Copiar -->
             <button class="btn" id="btnCopy" title="Copiar">
               <ion-icon name="copy-outline"></ion-icon>
               Copiar
             </button>
-
-            <!-- Compartir Twitter -->
             <button class="btn" id="btnShare" title="Compartir en Twitter/X">
               <ion-icon name="logo-twitter"></ion-icon>
               Twittear
             </button>
-
-            <!-- Modo automático -->
             <button class="btn" id="btnAuto" title="Modo automático">
               <ion-icon name="desktop-outline"></ion-icon>
               Modo automático
+            </button>
+            <button class="btn" id="btnDownload" title="Descargar como imagen">
+              <ion-icon name="download-outline"></ion-icon>
             </button>
           </div>
 
           <!-- Grupo derecha -->
           <div class="controls-right feedback">
-            <!-- Likes -->
             <button class="btn" id="btnLike" title="Me gusta">
               <ion-icon id="likeIcon" name="thumbs-up-outline"></ion-icon>
             </button>
 
-            <!-- Estrellas -->
             <div class="stars" id="stars">
               <span data-star="1"
                 ><ion-icon name="star-outline"></ion-icon
@@ -112,6 +119,45 @@
       </section>
     </main>
 
+    <!-- Modal sugerencia -->
+    <div id="suggestionModal" class="modal">
+      <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Enviar nueva excusa</h2>
+        <form id="suggestionForm">
+          <label>
+            Texto de la excusa:
+            <input type="text" id="excuseText" required />
+          </label>
+          <label>
+            Autor:
+            <input type="text" id="excuseAuthor" required />
+          </label>
+          <label>
+            Imagen (URL):
+            <input type="url" id="excuseImage" placeholder="https://..." />
+          </label>
+
+          <!-- Texto explicativo con clase -->
+          <p class="suggestion-note">
+            Al enviar tu excusa, se mostrará automáticamente en la página para
+            que puedas ver cómo quedaría visualmente.
+          </p>
+
+          <button type="submit" class="btn">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Botón flotante Analíticas -->
+    <a
+      href="https://public.tableau.com/app/profile/pradeepkumar.g/viz/WebTrafficDashboardRedesign/Cockpit"
+      target="_blank"
+      id="btnAnalytics"
+    >
+      📊 Ver Analíticas
+    </a>
+
     <!-- Ionicons -->
     <script
       type="module"
@@ -124,6 +170,8 @@
 
     <!-- Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
     <!-- App -->
     <script src="quotes.js"></script>

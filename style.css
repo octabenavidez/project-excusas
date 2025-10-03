@@ -78,6 +78,9 @@ body {
   margin: 6vh auto;
 }
 
+/* ============================= */
+/* 🏷️ Hero (header) */
+/* ============================= */
 .hero {
   display: flex;
   flex-direction: column;
@@ -100,8 +103,13 @@ body {
   color: var(--text-subtle);
 }
 
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+}
+
 /* ============================= */
-/* 🃏 Card y contenido */
+/* 🃏 Card */
 /* ============================= */
 .card {
   position: relative;
@@ -130,6 +138,9 @@ body {
   font-weight: 600;
 }
 
+/* ============================= */
+/* 📊 Meta & Footer */
+/* ============================= */
 .meta {
   display: flex;
   gap: 10px;
@@ -232,7 +243,7 @@ button:active {
 }
 
 /* ============================= */
-/* ⭐ Rating (estrellas) */
+/* ⭐ Estrellas (rating) */
 /* ============================= */
 .stars {
   display: flex;
@@ -259,17 +270,17 @@ button:active {
 }
 
 :root .stars ion-icon {
-  color: #6b7280; /* gris medio */
+  color: #6b7280;
 }
 :root .stars .active ion-icon {
-  color: #facc15; /* amarillo brillante */
+  color: #facc15;
 }
 
 [data-theme="dark"] .stars ion-icon {
-  color: #9ca3af; /* gris claro */
+  color: #9ca3af;
 }
 [data-theme="dark"] .stars .active ion-icon {
-  color: #fbbf24; /* amarillo dorado */
+  color: #fbbf24;
 }
 
 .stars .active {
@@ -296,7 +307,6 @@ ion-icon {
 
 .btn ion-icon {
   font-size: 22px;
-  margin-right: 6px;
 }
 
 /* ============================= */
@@ -322,10 +332,9 @@ body.auto-mode .controls-left {
   display: none !important;
 }
 
-/* 🔥 Feedback fijo en fullscreen */
 body.auto-mode .feedback {
   position: fixed;
-  bottom: 40px; /* un poco más arriba para que no quede pegado */
+  bottom: 40px;
   left: 50%;
   transform: translateX(-50%);
   display: flex !important;
@@ -348,7 +357,6 @@ body.auto-mode .container {
   align-items: center;
 }
 
-/* 🔥 Card en fullscreen */
 body.auto-mode .card {
   background: transparent;
   border: none;
@@ -357,37 +365,32 @@ body.auto-mode .card {
   justify-content: center;
   align-items: center;
   gap: 60px;
-  height: 100vh; /* siempre pantalla completa */
+  height: 100vh;
   width: 100vw;
   padding: 0 5vw;
   text-align: left;
-  overflow: hidden; /* 🚫 elimina el scroll */
+  overflow: hidden;
 }
 
-/* Columna texto */
 body.auto-mode .card-text {
   flex: 1;
 }
-
 body.auto-mode .card-text .quote {
   font-size: clamp(40px, 5vw, 72px);
   line-height: 1.2;
 }
-
 body.auto-mode .card-text .author {
   font-size: clamp(22px, 2vw, 32px);
   margin-top: 24px;
   opacity: 0.85;
 }
 
-/* Columna imagen */
 body.auto-mode .card-image {
   flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
 body.auto-mode .card-image img {
   width: 100%;
   max-width: 600px;
@@ -404,10 +407,18 @@ body.auto-mode .card-image img {
   .controls {
     gap: 10px;
   }
-
   .footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-content {
+    flex-direction: column;
+  }
+  .card-image img {
+    max-height: 180px;
   }
 }
 
@@ -426,7 +437,9 @@ body.auto-mode .card-image img {
   border: 0;
 }
 
-/* 👍 Like estilo visible */
+/* ============================= */
+/* 👍 Like button */
+/* ============================= */
 #btnLike {
   display: inline-flex;
   align-items: center;
@@ -436,47 +449,53 @@ body.auto-mode .card-image img {
   border-radius: 50%;
   transition: background 0.3s ease;
 }
-/* 👍 Ícono base más grande y visible */
 #btnLike ion-icon {
-  font-size: 34px; /* más grande */
-  color: #1e293b; /* gris azulado oscuro en modo claro */
+  font-size: 34px;
+  color: #1e293b;
   transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
 }
-
-/* 👍 Activo */
 #btnLike.liked ion-icon {
-  color: #16a34a; /* verde fuerte */
+  color: #16a34a;
   filter: drop-shadow(0 0 6px rgba(22, 163, 74, 0.8));
-  transform: scale(1.15); /* efecto de crecer un poco */
+  transform: scale(1.15);
 }
-
-/* Modo oscuro: base en gris claro */
 [data-theme="dark"] #btnLike ion-icon {
-  color: #e2e8f0; /* gris claro */
+  color: #e2e8f0;
 }
-
 [data-theme="dark"] #btnLike.liked ion-icon {
-  color: #4ade80; /* verde más claro en dark mode */
+  color: #4ade80;
 }
 
-/* Layout card en dos columnas */
+/* ============================= */
+/* 📥 Download button *
+/* ============================= */
+#btnDownload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+
+/* ============================= */
+/* 📑 Card en columnas */
+/* ============================= */
 .card-content {
   display: flex;
   align-items: center;
   gap: 20px;
 }
-
 .card-text {
-  flex: 1; /* ocupa todo lo necesario */
+  flex: 1;
 }
-
 .card-image {
   flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
 .card-image img {
   max-width: 100%;
   max-height: 220px;
@@ -485,12 +504,118 @@ body.auto-mode .card-image img {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-@media (max-width: 600px) {
-  .card-content {
-    flex-direction: column;
-  }
+/* ============================= */
+/* 📩 Modal */
+/* ============================= */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
 
-  .card-image img {
-    max-height: 180px;
-  }
+.modal-content {
+  background: var(--bg1);
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 16px;
+  width: min(400px, 90%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--pill-border);
+  font-size: 14px;
+}
+
+.close {
+  color: #888;
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.close:hover {
+  color: #333;
+}
+
+/* Nota dentro del modal */
+.suggestion-note {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+/* Exportación en tema claro */
+.export-mode.light {
+  background: #ffffff !important;
+  color: #111 !important;
+}
+
+.export-mode.light .quote {
+  color: #111 !important;
+}
+.export-mode.light .author {
+  color: #444 !important;
+}
+
+/* Exportación en tema oscuro */
+.export-mode.dark {
+  background: #302b63 !important; /* el mismo var(--bg1) en dark */
+  color: #fff !important;
+}
+
+.export-mode.dark .quote {
+  color: #fff !important;
+}
+.export-mode.dark .author {
+  color: #cbd5e1 !important; /* el var(--text-subtle) */
+}
+
+#btnAnalytics {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  z-index: 3000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+#btnAnalytics:hover {
+  filter: brightness(1.1);
+  transform: scale(1.05);
+}
+
+#btnAnalytics:active {
+  transform: scale(0.97);
 }
